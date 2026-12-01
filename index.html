@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>传播学知识圣诞树 · Communication Tree</title>
+<meta name="description" content="Vibe Coding 作业三：一棵可以互动的蓝绿银色圣诞树，用六个经典传播学理论点亮你的知识之夜。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-mark">✦</span> 传播学知识圣诞树</a>
+  <nav class="nav">
+    <a href="#explore">知识树</a>
+    <a href="#flow">5W 流程</a>
+    <a href="#lab">互动实验室</a>
+    <a href="#video">视频讲解</a>
+    <a href="#quiz">知识测验</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HERO + 知识树 ============ -->
+  <section class="hero" id="top">
+    <div class="hero-head">
+      <p class="eyebrow">VIBE CODING · 交互式知识图解</p>
+      <h1>一棵树，讲清<span>传播学</span></h1>
+      <p class="lede">把六个经典传播理论挂上蓝绿银色的圣诞树。<br>点亮的每一颗装饰球，都是一次理解的开始。</p>
+      <div class="chips"><span>文字</span><span>图片</span><span>视频</span><span>HTML</span></div>
+    </div>
+
+    <div class="explorer" id="explorer">
+      <svg class="link-layer" id="linkLayer" aria-hidden="true"><path id="linkPath"></path></svg>
+
+      <div class="tree-stage">
+        <div class="stage-glow"></div>
+        <svg class="tree-svg" viewBox="0 0 520 620" role="img" aria-label="可交互的传播学知识圣诞树，共六颗装饰球">
+          <defs>
+            <linearGradient id="treeA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2dd4bf"/><stop offset="55%" stop-color="#12796f"/><stop offset="100%" stop-color="#0b4d4a"/>
+            </linearGradient>
+            <linearGradient id="treeB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#0f5f59"/>
+            </linearGradient>
+            <linearGradient id="treeC" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#199c8e"/><stop offset="100%" stop-color="#083a38"/>
+            </linearGradient>
+            <radialGradient id="halo"><stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+            <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- 树顶银星 -->
+          <g class="top-star" transform="translate(260,44)" filter="url(#softGlow)">
+            <path d="M0,-27 L7,-9 L26,-9 L11,3 L17,21 L0,10 L-17,21 L-11,3 L-26,-9 L-7,-9 Z" fill="#eaf6ff"/>
+            <circle r="4" fill="#ffffff"/>
+          </g>
+
+          <!-- 挂绳 -->
+          <g stroke="rgba(215,230,240,.38)" stroke-width="1.4">
+            <line x1="260" y1="72" x2="260" y2="142"/>
+            <line x1="205" y1="205" x2="205" y2="252"/>
+            <line x1="315" y1="205" x2="315" y2="252"/>
+            <line x1="165" y1="330" x2="165" y2="377"/>
+            <line x1="260" y1="350" x2="260" y2="397"/>
+            <line x1="355" y1="330" x2="355" y2="377"/>
+          </g>
+
+          <!-- 树身三层 -->
+          <path d="M260 96 L132 286 L388 286 Z" fill="url(#treeA)" stroke="#7fe3d4" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M260 196 L96 416 L424 416 Z" fill="url(#treeB)" stroke="#5fd6c6" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M260 300 L62 530 L458 530 Z" fill="url(#treeC)" stroke="#3fb9a9" stroke-width="1.2" stroke-linejoin="round"/>
+
+          <!-- 银色花环 -->
+          <g fill="none" stroke="#d7e6f0" stroke-width="1.6" stroke-linecap="round" opacity=".72">
+            <path d="M150 268 Q205 246 260 268 Q315 246 370 268"/>
+            <path d="M120 400 Q190 374 260 400 Q330 374 400 400"/>
+            <path d="M92 512 Q176 482 260 512 Q344 482 428 512"/>
+          </g>
+          <!-- 小灯点 -->
+          <g class="mini-lights" fill="#eaf6ff">
+            <circle cx="180" cy="252" r="3"/><circle cx="232" cy="260" r="3"/><circle cx="288" cy="260" r="3"/><circle cx="340" cy="252" r="3"/>
+            <circle cx="146" cy="382" r="3"/><circle cx="212" cy="394" r="3"/><circle cx="308" cy="394" r="3"/><circle cx="374" cy="382" r="3"/>
+            <circle cx="120" cy="496" r="3"/><circle cx="200" cy="508" r="3"/><circle cx="320" cy="508" r="3"/><circle cx="400" cy="496" r="3"/>
+          </g>
+
+          <!-- 树干 -->
+          <path d="M232 528 Q260 540 288 528 L296 592 Q260 604 224 592 Z" fill="#4a6f78" stroke="#9fc4cb" stroke-width="1.2"/>
+
+          <!-- ===== 六颗可点选装饰球 ===== -->
+          <g class="ornament" data-id="5w" transform="translate(260,160)" role="button" tabindex="0" aria-label="拉斯韦尔 5W 模式">
+            <circle class="halo" r="34" fill="url(#halo)"/>
+            <circle class="ball" r="18" fill="#7fe3d4" stroke="#eaf6ff" stroke-width="1.6"/>
+            <circle class="shine" cx="-6" cy="-6" r="5" fill="#fff" opacity=".75"/>
+            <text class="orn-label" x="26" y="5">5W 模式</text>
+          </g>
+          <g class="ornament" data-id="shannon" transform="translate(205,270)" role="button" tabindex="0" aria-label="香农—韦弗模式">
+            <circle class="halo" r="34" fill="url(#halo)"/>
+            <circle class="ball" r="18" fill="#9fd8ff" stroke="#eaf6ff" stroke-width="1.6"/>
+            <circle class="shine" cx="-6" cy="-6" r="5" fill="#fff" opacity=".75"/>
+            <text class="orn-label" x="-26" y="5" text-anchor="end">香农—韦弗</text>
+          </g>
+          <g class="ornament" data-id="agenda" transform="translate(315,270)" role="button" tabindex="0" aria-label="议程设置理论">
+            <circle class="halo" r="34" fill="url(#halo)"/>
+            <circle class="ball" r="18" fill="#c9b6ff" stroke="#eaf6ff" stroke-width="1.6"/>
+            <circle class="shine" cx="-6" cy="-6" r="5" fill="#fff" opacity=".75"/>
+            <text class="orn-label" x="26" y="5">议程设置</text>
+          </g>
+          <g class="ornament" data-id="spiral" transform="translate(165,395)" role="button" tabindex="0" aria-label="沉默的螺旋">
+            <circle class="halo" r="34" fill="url(#halo)"/>
+            <circle class="ball" r="18" fill="#ffc9d6" stroke="#eaf6ff" stroke-width="1.6"/>
+            <circle class="shine" cx="-6" cy="-6" r="5" fill="#fff" opacity=".75"/>
+            <text class="orn-label" x="-26" y="5" text-anchor="end">沉默的螺旋</text>
+          </g>
+          <g class="ornament" data-id="uses" transform="translate(260,415)" role="button" tabindex="0" aria-label="使用与满足">
+            <circle class="halo" r="34" fill="url(#halo)"/>
+            <circle class="ball" r="18" fill="#ffe1a8" stroke="#eaf6ff" stroke-width="1.6"/>
+            <circle class="shine" cx="-6" cy="-6" r="5" fill="#fff" opacity=".75"/>
+            <text class="orn-label" x="26" y="5">使用与满足</text>
+          </g>
+          <g class="ornament" data-id="gate" transform="translate(355,395)" role="button" tabindex="0" aria-label="把关人理论">
+            <circle class="halo" r="34" fill="url(#halo)"/>
+            <circle class="ball" r="18" fill="#b8e0c2" stroke="#eaf6ff" stroke-width="1.6"/>
+            <circle class="shine" cx="-6" cy="-6" r="5" fill="#fff" opacity=".75"/>
+            <text class="orn-label" x="26" y="5">把关人</text>
+          </g>
+        </svg>
+        <p class="stage-tip">✧ 点击任意装饰球，点亮一个传播学理论</p>
+      </div>
+
+      <aside class="info-card" id="infoCard" aria-live="polite">
+        <div class="info-empty" id="infoEmpty">
+          <span class="empty-icon">✦</span>
+          <h3>从哪一颗开始？</h3>
+          <p>树上的六颗装饰球，藏着传播学最经典的六个理论。点一颗，看看它如何解释我们身边的信息流动。</p>
+        </div>
+        <div class="info-body" id="infoBody" hidden>
+          <div class="info-top">
+            <span class="info-index" id="infoIndex">01 / 06</span>
+            <span class="info-year" id="infoYear"></span>
+          </div>
+          <span class="info-dot" id="infoDot"></span>
+          <h3 id="infoName"></h3>
+          <p class="info-en" id="infoEn"></p>
+          <p class="info-desc" id="infoDesc"></p>
+          <ul class="info-points" id="infoPoints"></ul>
+          <div class="info-example"><span>🌰 生活中的例子</span><p id="infoExample"></p></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 5W 流程动画 ============ -->
+  <section class="section" id="flow">
+    <div class="section-head">
+      <p class="kicker">01 / 传播的过程</p>
+      <h2>一句话，怎么走到你面前？</h2>
+      <p class="section-sub">拉斯韦尔 5W 模式把传播拆成五个环节。点「播放」，跟着光点走一遍信息的旅程。</p>
+    </div>
+    <div class="flow-card">
+      <div class="flow-track" id="flowTrack">
+        <div class="flow-node" data-step="0"><span class="node-num">1</span><strong>谁</strong><small>传播者 · Who</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" data-step="1"><span class="node-num">2</span><strong>说什么</strong><small>信息 · Says what</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" data-step="2"><span class="node-num">3</span><strong>渠道</strong><small>媒介 · Channel</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" data-step="3"><span class="node-num">4</span><strong>对谁</strong><small>受众 · To whom</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" data-step="4"><span class="node-num">5</span><strong>效果</strong><small>反馈 · Effect</small></div>
+      </div>
+      <div class="flow-controls">
+        <button class="btn-primary" id="playFlow">▶ 播放传播流程</button>
+        <button class="btn-ghost" id="resetFlow">↺ 重置</button>
+        <span class="flow-status" id="flowStatus">准备就绪</span>
+      </div>
+      <p class="flow-caption" id="flowCaption">传播不是单向的"发射"，而是一条从传播者出发、经媒介抵达受众并产生效果的路径。</p>
+    </div>
+  </section>
+
+  <!-- ============ 互动实验室 ============ -->
+  <section class="section" id="lab">
+    <div class="section-head">
+      <p class="kicker">02 / 传播的效果</p>
+      <h2>媒体，如何悄悄改变我们的关注？</h2>
+      <p class="section-sub">拖动滑块，观察「议程设置」如何把媒体的关注，变成公众的关注。</p>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-card">
+        <h3>议程设置模拟器</h3>
+        <label class="slider-label" for="mediaSlider">媒体报道强度 <b id="mediaVal">50</b>%</label>
+        <input type="range" id="mediaSlider" min="0" max="100" value="50">
+        <div class="bars">
+          <div class="bar-row"><span>媒体议程</span><div class="bar"><i id="mediaBar" style="width:50%"></i></div><b id="mediaNum">50</b></div>
+          <div class="bar-row"><span>公众议程</span><div class="bar public"><i id="publicBar" style="width:40%"></i></div><b id="publicNum">40</b></div>
+        </div>
+        <p class="lab-note" id="labNote">报道越多、越显著，该议题在公众心中的位置就越靠前——但媒介决定的是"想什么"，不是"怎么想"。</p>
+      </div>
+      <div class="lab-card quote-card">
+        <span class="quote-mark">“</span>
+        <p>大众媒介不能决定人们怎么想，<br>但可以决定人们想什么。</p>
+        <div class="quote-by">— 麦库姆斯 &amp; 肖，议程设置理论</div>
+        <div class="quote-line"></div>
+        <p class="quote-small">当我们每天被同一批话题包围，这些话题就会悄悄爬上我们心中的"重要事项清单"。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 视频讲解 ============ -->
+  <section class="section" id="video">
+    <div class="section-head">
+      <p class="kicker">03 / 视频讲解</p>
+      <h2>60 秒，重新理解传播</h2>
+      <p class="section-sub">点击下方按钮，在浏览器中实时生成一段原创的动态讲解视频（HTML5 Video）。</p>
+    </div>
+    <div class="video-card">
+      <div class="video-frame">
+        <video id="explainVideo" playsinline controls loop hidden></video>
+        <div class="video-poster" id="videoPoster">
+          <div class="poster-tree">▲<br>▲<br>▲</div>
+          <p>传播学 · 5W 模式</p>
+          <span>点击生成讲解视频</span>
+        </div>
+        <canvas id="fallbackCanvas" hidden></canvas>
+      </div>
+      <div class="video-actions">
+        <button class="btn-primary" id="genVideo">✦ 生成讲解视频</button>
+        <a class="btn-ghost" id="downloadVideo" hidden download="communication-5w.webm">↓ 下载视频</a>
+        <span class="video-status" id="videoStatus">视频由浏览器 Canvas 实时绘制并录制，无需外部素材</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 知识测验 ============ -->
+  <section class="section" id="quiz">
+    <div class="section-head">
+      <p class="kicker">04 / 学到的，记住了吗？</p>
+      <h2>点亮最后一颗星</h2>
+      <p class="section-sub">四道小题，答对全部就能点亮树顶的银星。</p>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-progress"><div id="quizBar"></div></div>
+      <div id="quizBody"></div>
+      <div class="quiz-result" id="quizResult" hidden>
+        <div class="result-star">✦</div>
+        <h3 id="resultTitle"></h3>
+        <p id="resultText"></p>
+        <button class="btn-ghost" id="retryQuiz">↺ 再答一次</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div><span class="brand-mark">✦</span> 传播学知识圣诞树</div>
+    <p>Vibe Coding 作业三 · 文字 + 图片 + 视频 + HTML · 蓝绿银色交互式知识图解</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
